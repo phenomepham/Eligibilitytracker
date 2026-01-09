@@ -1,0 +1,1867 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>WIOA Eligibility Checklist (Adult & Youth)</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1930;
+      --panel2:#111f3b;
+      --text:#e9eefc;
+      --muted:#aeb8d6;
+      --border:rgba(255,255,255,.12);
+      --border2:rgba(255,255,255,.18);
+      --good:#2bd576;
+      --bad:#ff5c75;
+      --warn:#f7c948;
+      --info:#4ea1ff;
+      --chip:#162a52;
+      --shadow:0 12px 30px rgba(0,0,0,.25);
+      --radius:14px;
+      --radius2:18px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background: radial-gradient(900px 500px at 25% 0%, rgba(78,161,255,.18), transparent 60%),
+                  radial-gradient(900px 500px at 85% 15%, rgba(43,213,118,.12), transparent 60%),
+                  radial-gradient(900px 500px at 65% 80%, rgba(247,201,72,.10), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.35;
+    }
+    a{color:inherit}
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding:22px 18px 42px;
+    }
+    header{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom:14px;
+    }
+    .titlebox{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:.2px;
+      font-weight:760;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      max-width:900px;
+    }
+    .top-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+    button, .btn{
+      border:1px solid var(--border);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      color:var(--text);
+      padding:10px 10px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:650;
+      font-size:13px;
+      box-shadow:0 1px 0 rgba(255,255,255,.06) inset;
+    }
+    button:hover, .btn:hover{border-color:var(--border2)}
+    button:active{transform:translateY(1px)}
+    .btn.secondary{background:transparent}
+    .btn.danger{border-color:rgba(255,92,117,.55)}
+    .btn.danger:hover{border-color:rgba(255,92,117,.9)}
+    .btn.good{border-color:rgba(43,213,118,.55)}
+    .btn.good:hover{border-color:rgba(43,213,118,.9)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:14px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      .top-actions{justify-content:flex-start}
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card .head{
+      padding:14px 14px 12px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background:rgba(10,18,35,.35);
+    }
+    .card .head h2{
+      margin:0;
+      font-size:14px;
+      color:var(--text);
+      letter-spacing:.15px;
+      font-weight:780;
+    }
+    .card .body{
+      padding:14px;
+    }
+    .pillbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+    }
+    .pill{
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      color:var(--muted);
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:650;
+    }
+    .pill strong{color:var(--text); font-weight:800}
+    .pill.good{border-color:rgba(43,213,118,.40)}
+    .pill.bad{border-color:rgba(255,92,117,.40)}
+    .pill.warn{border-color:rgba(247,201,72,.45)}
+    .pill.info{border-color:rgba(78,161,255,.45)}
+    .row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    @media (max-width: 540px){ .row{grid-template-columns:1fr} }
+    label{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      font-size:12px;
+      color:var(--muted);
+      font-weight:650;
+    }
+    input[type="text"], input[type="date"], input[type="number"], select, textarea{
+      width:100%;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:rgba(10,18,35,.5);
+      color:var(--text);
+      outline:none;
+      font-size:13px;
+    }
+    textarea{min-height:70px; resize:vertical}
+    input::placeholder, textarea::placeholder{color:rgba(174,184,214,.6)}
+    input:focus, textarea:focus, select:focus{border-color:rgba(78,161,255,.55)}
+    .tabs{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      padding:10px 14px 0;
+    }
+    .tab{
+      padding:9px 10px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      font-weight:750;
+      font-size:13px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .tab.active{
+      color:var(--text);
+      border-color:rgba(78,161,255,.55);
+      background:rgba(78,161,255,.10);
+    }
+    .section{
+      margin-top:10px;
+    }
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .item{
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.02);
+      padding:12px;
+    }
+    .item.good{border-color:rgba(43,213,118,.45); background:rgba(43,213,118,.06)}
+    .item.bad{border-color:rgba(255,92,117,.45); background:rgba(255,92,117,.06)}
+    .item.warn{border-color:rgba(247,201,72,.50); background:rgba(247,201,72,.06)}
+    .item .top{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .name{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      min-width:0;
+    }
+    .name .t{
+      font-weight:820;
+      font-size:13px;
+      letter-spacing:.15px;
+      word-break:break-word;
+    }
+    .name .m{
+      font-size:12px;
+      color:var(--muted);
+    }
+    .controls{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      min-width:260px;
+    }
+    .seg{
+      display:flex;
+      border:1px solid var(--border);
+      border-radius:999px;
+      overflow:hidden;
+      background:rgba(10,18,35,.35);
+    }
+    .seg button{
+      border:0;
+      border-right:1px solid var(--border);
+      border-radius:0;
+      padding:8px 10px;
+      background:transparent;
+      font-size:12px;
+      font-weight:800;
+      color:var(--muted);
+      box-shadow:none;
+    }
+    .seg button:last-child{border-right:0}
+    .seg button.active{
+      color:var(--text);
+      background:rgba(255,255,255,.06);
+    }
+    .seg button.yes.active{background:rgba(43,213,118,.18); color:var(--text)}
+    .seg button.no.active{background:rgba(255,92,117,.18); color:var(--text)}
+    .seg button.na.active{background:rgba(247,201,72,.18); color:var(--text)}
+    .note{
+      margin-top:10px;
+      display:none;
+    }
+    .note.show{display:block}
+    .note small{color:var(--muted)}
+    .subchecks{
+      margin-top:10px;
+      border-top:1px dashed rgba(255,255,255,.14);
+      padding-top:10px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .subchecks .subhead{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .subchecks .subhead .left{
+      color:var(--muted);
+      font-size:12px;
+      font-weight:750;
+    }
+    .subitem{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:12px;
+      padding:10px;
+      background:rgba(0,0,0,.08);
+    }
+    .subitem.good{border-color:rgba(43,213,118,.35); background:rgba(43,213,118,.05)}
+    .subitem.bad{border-color:rgba(255,92,117,.35); background:rgba(255,92,117,.05)}
+    .subitem.warn{border-color:rgba(247,201,72,.40); background:rgba(247,201,72,.05)}
+    .divider{
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(78,161,255,.08);
+      color:var(--text);
+      font-weight:850;
+      letter-spacing:.15px;
+    }
+    .muted{color:var(--muted)}
+    .tiny{font-size:12px}
+    .footerbar{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:12px;
+      padding:10px 14px;
+      border-top:1px solid var(--border);
+      background:rgba(10,18,35,.25);
+    }
+    .footerbar .left, .footerbar .right{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    }
+    .kpi{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:8px 10px;
+      background:rgba(255,255,255,.03);
+      font-size:12px;
+      color:var(--muted);
+      font-weight:750;
+      display:flex;
+      gap:8px;
+      align-items:baseline;
+    }
+    .kpi span{color:var(--text); font-weight:900}
+    .kpi.good{border-color:rgba(43,213,118,.40)}
+    .kpi.bad{border-color:rgba(255,92,117,.40)}
+    .kpi.warn{border-color:rgba(247,201,72,.45)}
+    .kpi.info{border-color:rgba(78,161,255,.45)}
+    .hr{height:1px;background:var(--border);margin:10px 0}
+    .hide{display:none !important;}
+    .toast{
+      position:fixed;
+      bottom:16px;
+      left:50%;
+      transform:translateX(-50%);
+      background:rgba(17,31,59,.92);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:999px;
+      padding:10px 14px;
+      font-weight:700;
+      color:var(--text);
+      box-shadow:var(--shadow);
+      display:none;
+      z-index:50;
+    }
+    .toast.show{display:block}
+    .modal-back{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.55);
+      display:none;
+      z-index:60;
+      padding:20px;
+    }
+    .modal-back.show{display:block}
+    .modal{
+      max-width:720px;
+      margin:0 auto;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .modal .mhead{
+      padding:14px 14px 10px;
+      border-bottom:1px solid rgba(255,255,255,.14);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background:rgba(10,18,35,.35);
+    }
+    .modal .mhead h3{
+      margin:0;
+      font-size:14px;
+      font-weight:900;
+      letter-spacing:.15px;
+    }
+    .modal .mbody{padding:14px}
+    .modal .mfoot{
+      padding:12px 14px;
+      border-top:1px solid rgba(255,255,255,.14);
+      display:flex;
+      gap:8px;
+      justify-content:flex-end;
+      background:rgba(10,18,35,.25);
+      flex-wrap:wrap;
+    }
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.08);
+      font-size:12px;
+    }
+    .table th, .table td{
+      padding:10px 10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      vertical-align:top;
+    }
+    .table th{
+      text-align:left;
+      color:var(--muted);
+      font-weight:850;
+      background:rgba(255,255,255,.04);
+    }
+    .table tr:last-child td{border-bottom:0}
+    .row-actions{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+    }
+    .iconbtn{
+      padding:7px 9px;
+      border-radius:10px;
+      font-size:12px;
+      font-weight:800;
+    }
+    .smallinput{font-size:12px; padding:9px 10px}
+    .hint{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:6px;
+    }
+
+    /* Print styles */
+    @media print {
+      :root{--bg:#fff;--text:#000;--muted:#333;}
+      body{background:#fff;color:#000}
+      header, .top-actions, .tabs, .footerbar .right, .btn, button, .toast, .modal-back {display:none !important;}
+      .wrap{max-width:100%; padding:0}
+      .grid{grid-template-columns:1fr; gap:12px}
+      .card{box-shadow:none; border:1px solid #ccc; background:#fff}
+      .card .head{background:#f5f5f5; color:#000}
+      input, textarea, select{border:1px solid #ccc; background:#fff; color:#000}
+      .item{break-inside:avoid; page-break-inside:avoid; border:1px solid #bbb; background:#fff}
+      .divider{background:#efefef; border:1px solid #bbb}
+      .pill{border:1px solid #bbb; background:#fff}
+      .seg{display:none !important;} /* print answers as text badges instead */
+      .print-badge{
+        display:inline-block !important;
+        border:1px solid #999;
+        border-radius:999px;
+        padding:3px 8px;
+        font-size:11px;
+        font-weight:800;
+        margin-left:6px;
+      }
+      .note{display:block !important;}
+      .note textarea{min-height:40px}
+      .subchecks{border-top:1px dashed #999}
+      .subitem{border:1px solid #bbb; background:#fff}
+    }
+    .print-badge{display:none;}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="titlebox">
+      <h1>WIOA Eligibility Checklist</h1>
+      <p class="sub">Adult and Youth eligibility checklist with demographics, Yes/No + conditional notes, color-coded status, print view, and editable criteria (add/edit/delete/dividers/sub-checks). Data autosaves locally; export/import JSON to move between devices.</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn secondary" id="btnNew">New Participant</button>
+      <button class="btn" id="btnExport">Export JSON</button>
+      <button class="btn" id="btnImport">Import JSON</button>
+      <button class="btn good" id="btnPrint">Print</button>
+      <button class="btn danger" id="btnResetCriteria" title="Restore criteria back to the defaults from the Excel. Does not erase participant demographics unless you choose New Participant.">Reset Criteria</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- Demographics -->
+    <section class="card" id="cardDemo">
+      <div class="head">
+        <h2>Participant Demographics / Intake</h2>
+        <div class="pillbar" id="demoPills">
+          <span class="pill info"><strong id="pillProgram">Program:</strong> <span id="pillProgramVal">Adult</span></span>
+          <span class="pill"><strong id="pillAge">Age:</strong> <span id="pillAgeVal">—</span></span>
+          <span class="pill"><strong id="pillUpdated">Saved:</strong> <span id="pillUpdatedVal">—</span></span>
+        </div>
+      </div>
+      <div class="body">
+        <div class="row">
+          <label>Program Type
+            <select id="programType">
+              <option value="adult">Adult</option>
+              <option value="youth">Youth</option>
+            </select>
+          </label>
+          <label>Date of Application / Intake
+            <input id="intakeDate" type="date"/>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Participant Name
+            <input id="pName" type="text" placeholder="First Last"/>
+          </label>
+          <label>SID / NEworks ID
+            <input id="pSID" type="text" placeholder="e.g., 123456"/>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Date of Birth
+            <input id="pDOB" type="date"/>
+          </label>
+          <label>Phone / Email
+            <input id="pContact" type="text" placeholder="Phone and/or email"/>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Address
+            <input id="pAddress" type="text" placeholder="Street, City, State ZIP"/>
+          </label>
+          <label>County
+            <input id="pCounty" type="text" placeholder="Optional"/>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Employment Status
+            <select id="pEmployment">
+              <option value="">Select…</option>
+              <option>Employed</option>
+              <option>Unemployed</option>
+              <option>Not in labor force</option>
+              <option>Unknown</option>
+            </select>
+          </label>
+          <label>Family Size (if used)
+            <input id="pFamilySize" type="number" min="0" step="1" placeholder="Optional"/>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Barrier(s) / Flags (free text)
+            <input id="pBarriers" type="text" placeholder="Disability, justice involvement, parenting, low income, etc."/>
+          </label>
+          <label>Career Interest / Sector
+            <input id="pInterest" type="text" placeholder="Optional"/>
+          </label>
+        </div>
+
+        <label>General Notes (context, doc list, plan)
+          <textarea id="pNotes" placeholder="Add any context for the eligibility review..."></textarea>
+        </label>
+
+        <div class="hr"></div>
+
+        <div class="row">
+          <label>Career Navigator / Staff
+            <input id="pCN" type="text" placeholder="Your name"/>
+          </label>
+          <label>Eligibility Review Date
+            <input id="reviewDate" type="date"/>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Case Note Reference (optional)
+            <input id="caseNoteRef" type="text" placeholder="e.g., CN eligibility interview note date / title"/>
+          </label>
+          <label>Documents Collected (optional)
+            <input id="docsCollected" type="text" placeholder="ID, SSN, proof of income, selective service, etc."/>
+          </label>
+        </div>
+
+        <p class="hint">Tip: use <strong>Export JSON</strong> to move a participant record to another computer; <strong>Import JSON</strong> restores it.</p>
+      </div>
+    </section>
+
+    <!-- Checklist -->
+    <section class="card" id="cardCheck">
+      <div class="head">
+        <h2 id="checkTitle">Adult Eligibility Criteria</h2>
+        <div class="pillbar" id="kpis">
+          <span class="pill info"><strong>Complete</strong> <span id="kpiComplete">0%</span></span>
+          <span class="pill good"><strong>Yes</strong> <span id="kpiYes">0</span></span>
+          <span class="pill bad"><strong>No</strong> <span id="kpiNo">0</span></span>
+          <span class="pill warn"><strong>Not reviewed</strong> <span id="kpiNA">0</span></span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="checklist" id="tabChecklist">Checklist</div>
+        <div class="tab" data-tab="manage" id="tabManage">Manage Fields</div>
+        <div class="tab" data-tab="summary" id="tabSummary">Summary</div>
+      </div>
+
+      <div class="body">
+        <!-- Checklist view -->
+        <div class="section" id="viewChecklist">
+          <div class="list" id="criteriaList"></div>
+        </div>
+
+        <!-- Manage Fields view -->
+        <div class="section hide" id="viewManage">
+          <div class="row">
+            <label>New Field Title
+              <input id="newFieldTitle" class="smallinput" type="text" placeholder="Add a new criterion (e.g., Selective Service verified)"/>
+            </label>
+            <label>New Field Help Text (optional)
+              <input id="newFieldHelp" class="smallinput" type="text" placeholder="Explain what staff should verify or what doc is needed"/>
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn good" id="btnAddField">Add Criterion</button>
+            <button class="btn" id="btnAddDivider">Add Section Divider</button>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="tiny muted" style="margin-bottom:8px;">
+            Edit, delete, or reorder criteria. You can also add “sub-checks” under any criterion for more detailed requirements.
+          </div>
+
+          <div id="manageTableWrap"></div>
+        </div>
+
+        <!-- Summary view -->
+        <div class="section hide" id="viewSummary">
+          <div class="kpi info" style="width:fit-content;margin-bottom:10px;">
+            <span>Checklist Status</span> <span id="summaryStatus">—</span>
+          </div>
+          <label>Generated Summary / Notes (editable)
+            <textarea id="summaryText" placeholder="Use this space to draft a case note summary of eligibility review..."></textarea>
+          </label>
+          <div class="hint">This summary is included in exports and prints.</div>
+          <div class="hr"></div>
+          <div id="summaryBreakdown"></div>
+        </div>
+      </div>
+
+      <div class="footerbar">
+        <div class="left">
+          <div class="kpi"><span>Autosave</span> <span class="muted">On</span></div>
+          <div class="kpi warn"><span>Storage</span> <span class="muted">Local (browser)</span></div>
+        </div>
+        <div class="right">
+          <button class="btn secondary" id="btnCollapseAll">Collapse Notes</button>
+          <button class="btn secondary" id="btnExpandNo">Show Only “No” Notes</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Modal -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="mhead">
+      <h3 id="modalTitle">Import JSON</h3>
+      <button class="btn secondary" id="modalClose">Close</button>
+    </div>
+    <div class="mbody" id="modalBody"></div>
+    <div class="mfoot" id="modalFoot"></div>
+  </div>
+</div>
+
+<script>
+/**
+ * WIOA Eligibility Checklist Tool
+ * - Single-file app for GitHub Pages
+ * - Autosave via localStorage
+ * - Export/Import JSON
+ * - Adult/Youth criteria defaults loaded below (from your Excel)
+ * - Manage mode: add/edit/delete/reorder, dividers, sub-checks
+ */
+
+const STORAGE_KEY = "wioa_eligibility_checklist_v1";
+
+const DEFAULT_CRITERIA = {
+  adult: [
+    // Sheet1 criteria (Adult) extracted from your Excel
+    { id: uid(), type:"divider", title:"Adult Eligibility (Sheet 1)" },
+    { id: uid(), title:"Age 18+ (Adult Program)", help:"Verify participant is 18 years or older at application/intake." },
+    { id: uid(), title:"Authorized to work in the U.S.", help:"Confirm work authorization is documented per program policy." },
+    { id: uid(), title:"U.S. citizen or eligible non-citizen status verified", help:"Collect required proof per local policy." },
+    { id: uid(), title:"SSN disclosure reviewed (if applicable) / SSN captured per policy", help:"Document SSN policy and whether disclosure form was signed/acknowledged." },
+    { id: uid(), title:"EO ‘Equal Opportunity is the Law’ policy reviewed and signed", help:"Ensure signature or documented acknowledgement is on file." },
+    { id: uid(), title:"Employment status documented", help:"Record employed/unemployed/not in labor force and date last worked if relevant." },
+    { id: uid(), title:"Meets WIOA Adult eligibility requirements", help:"Confirm required eligibility factors per local policy (e.g., age, right-to-work, etc.)." },
+    { id: uid(), title:"Priority of Service determined (if applicable)", help:"Document priority category and supporting factors (e.g., public assistance, low income, basic skills deficient, etc.)." },
+    { id: uid(), title:"Eligibility documents collected and uploaded", help:"List all documents, dates received, and where stored." },
+    { id: uid(), title:"Eligibility submitted for review/approval", help:"Document submission date and approver workflow." }
+  ],
+  youth: [
+    // Sheet2 criteria (Youth) extracted from your Excel
+    { id: uid(), type:"divider", title:"Youth Eligibility (Sheet 2)" },
+    { id: uid(), title:"Age 14–24 at application (ISY/OSY determination)", help:"Confirm age meets WIOA Youth criteria and record ISY/OSY status at application." },
+    { id: uid(), title:"Authorized to work in the U.S.", help:"Confirm work authorization is documented per program policy." },
+    { id: uid(), title:"U.S. citizen or eligible non-citizen status verified", help:"Collect required proof per local policy." },
+    { id: uid(), title:"SSN disclosure reviewed (if applicable) / SSN captured per policy", help:"Document SSN policy and whether disclosure form was signed/acknowledged." },
+    { id: uid(), title:"EO ‘Equal Opportunity is the Law’ policy reviewed and signed", help:"Ensure signature or documented acknowledgement is on file." },
+    { id: uid(), title:"School status documented (in-school / out-of-school)", help:"Record school status at application; note that status can change over time." },
+    { id: uid(), title:"Select ISY or OSY eligibility pathway verified", help:"Document which pathway and how criteria were met." },
+    { id: uid(), title:"At least one WIOA youth barrier documented", help:"Record barrier type(s) and supporting documentation." },
+    { id: uid(), title:"Low income determined (if required for the pathway)", help:"Document low income status or exception if applicable." },
+    { id: uid(), title:"Eligibility documents collected and uploaded", help:"List all documents, dates received, and where stored." },
+    { id: uid(), title:"Eligibility submitted for review/approval", help:"Document submission date and approver workflow." }
+  ]
+};
+
+/**
+ * IMPORTANT:
+ * The criteria above represent the fields extracted and normalized for checklist use.
+ * If you want me to precisely mirror exact wording from each cell in your Excel, tell me and I will adjust.
+ */
+
+function uid(){
+  return "id_" + Math.random().toString(16).slice(2) + "_" + Date.now().toString(16);
+}
+
+const state = loadState() || freshState();
+
+function freshState(){
+  const now = new Date().toISOString();
+  return {
+    version: 1,
+    updatedAt: now,
+    programType: "adult",
+    demographics: {
+      intakeDate: "",
+      name: "",
+      sid: "",
+      dob: "",
+      contact: "",
+      address: "",
+      county: "",
+      employment: "",
+      familySize: "",
+      barriers: "",
+      interest: "",
+      notes: "",
+      cn: "",
+      reviewDate: "",
+      caseNoteRef: "",
+      docsCollected: ""
+    },
+    summaryText: "",
+    criteriaByProgram: structuredClone(DEFAULT_CRITERIA),
+    answersByProgram: {
+      adult: {}, // id -> { value: "yes"|"no"|"na", note:"", sub:{} }
+      youth: {}
+    },
+    ui: {
+      activeTab: "checklist",
+      collapseNotes: false,
+      showOnlyNoNotes: false
+    }
+  };
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    const parsed = JSON.parse(raw);
+    // light migration safety
+    if(!parsed.criteriaByProgram) parsed.criteriaByProgram = structuredClone(DEFAULT_CRITERIA);
+    if(!parsed.answersByProgram) parsed.answersByProgram = { adult:{}, youth:{} };
+    if(!parsed.demographics) parsed.demographics = freshState().demographics;
+    if(!parsed.ui) parsed.ui = freshState().ui;
+    if(parsed.programType !== "adult" && parsed.programType !== "youth") parsed.programType = "adult";
+    return parsed;
+  }catch(e){
+    console.warn("Failed to load state", e);
+    return null;
+  }
+}
+
+function saveState(){
+  state.updatedAt = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updatePills();
+}
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove("show"), 1800);
+}
+
+function byId(id){ return document.getElementById(id); }
+
+function init(){
+  // Bind demographics inputs
+  const map = [
+    ["programType", "programType"],
+    ["intakeDate", "demographics.intakeDate"],
+    ["pName", "demographics.name"],
+    ["pSID", "demographics.sid"],
+    ["pDOB", "demographics.dob"],
+    ["pContact", "demographics.contact"],
+    ["pAddress", "demographics.address"],
+    ["pCounty", "demographics.county"],
+    ["pEmployment", "demographics.employment"],
+    ["pFamilySize", "demographics.familySize"],
+    ["pBarriers", "demographics.barriers"],
+    ["pInterest", "demographics.interest"],
+    ["pNotes", "demographics.notes"],
+    ["pCN", "demographics.cn"],
+    ["reviewDate", "demographics.reviewDate"],
+    ["caseNoteRef", "demographics.caseNoteRef"],
+    ["docsCollected", "demographics.docsCollected"],
+    ["summaryText", "summaryText"]
+  ];
+
+  map.forEach(([elId, path])=>{
+    const el = byId(elId);
+    setValue(el, getPath(state, path) ?? "");
+    el.addEventListener("input", ()=>{
+      if(path === "programType"){
+        state.programType = el.value;
+        // update pill + title + list
+        if(state.ui.activeTab !== "manage"){
+          renderChecklist();
+        } else {
+          renderManageTable();
+        }
+        updatePills();
+        saveState();
+        return;
+      }
+      setPath(state, path, el.value);
+      if(elId === "pDOB") updatePills();
+      saveState();
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll(".tab").forEach(t=>{
+    t.addEventListener("click", ()=>{
+      state.ui.activeTab = t.dataset.tab;
+      renderTabs();
+      saveState();
+    });
+  });
+
+  // Buttons
+  byId("btnPrint").addEventListener("click", ()=>{
+    // ensure print badges exist for selected values
+    renderChecklist();
+    window.print();
+  });
+
+  byId("btnNew").addEventListener("click", ()=>{
+    openConfirm("New Participant", "This will clear demographics, answers, and summary. Criteria libraries will remain as-is.", ()=>{
+      const keepCriteria = state.criteriaByProgram;
+      const keepProgram = state.programType;
+      const keepUi = state.ui;
+      const next = freshState();
+      next.criteriaByProgram = keepCriteria;
+      next.programType = keepProgram;
+      next.ui = keepUi;
+      Object.assign(state, next);
+      // refresh inputs
+      initFormFromState();
+      renderAll();
+      saveState();
+      toast("New participant started");
+    });
+  });
+
+  byId("btnResetCriteria").addEventListener("click", ()=>{
+    openConfirm("Reset Criteria", "This restores Adult/Youth criteria back to the defaults (from your Excel). Your current answers remain, but you may need to re-map if IDs change.", ()=>{
+      state.criteriaByProgram = structuredClone(DEFAULT_CRITERIA);
+      // Keep answers; IDs will change for new defaults, so old answers may not match.
+      // We warn via message.
+      renderAll();
+      saveState();
+      toast("Criteria restored to defaults");
+      openInfo("Note", "Criteria were reset to defaults. If you had custom fields, they are now removed. If you need to preserve custom fields long-term, use Export JSON before resetting.");
+    });
+  });
+
+  byId("btnExport").addEventListener("click", ()=>{
+    const data = JSON.stringify(state, null, 2);
+    const blob = new Blob([data], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const safeName = (state.demographics.name || "participant").replace(/[^\w\-]+/g,"_");
+    a.href = url;
+    a.download = `wioa_eligibility_${safeName}_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("Exported JSON");
+  });
+
+  byId("btnImport").addEventListener("click", ()=>{
+    openImport();
+  });
+
+  byId("btnAddField").addEventListener("click", ()=>{
+    const t = byId("newFieldTitle").value.trim();
+    const h = byId("newFieldHelp").value.trim();
+    if(!t){ toast("Enter a field title"); return; }
+    const item = { id: uid(), title: t, help: h };
+    state.criteriaByProgram[state.programType].push(item);
+    byId("newFieldTitle").value = "";
+    byId("newFieldHelp").value = "";
+    renderManageTable();
+    saveState();
+    toast("Field added");
+  });
+
+  byId("btnAddDivider").addEventListener("click", ()=>{
+    const label = prompt("Divider title (section name):", "Section");
+    if(!label) return;
+    state.criteriaByProgram[state.programType].push({ id: uid(), type:"divider", title: label });
+    renderManageTable();
+    saveState();
+    toast("Divider added");
+  });
+
+  byId("btnCollapseAll").addEventListener("click", ()=>{
+    state.ui.collapseNotes = !state.ui.collapseNotes;
+    if(state.ui.collapseNotes) state.ui.showOnlyNoNotes = false;
+    renderChecklist();
+    saveState();
+  });
+
+  byId("btnExpandNo").addEventListener("click", ()=>{
+    state.ui.showOnlyNoNotes = !state.ui.showOnlyNoNotes;
+    if(state.ui.showOnlyNoNotes) state.ui.collapseNotes = false;
+    renderChecklist();
+    saveState();
+  });
+
+  renderAll();
+  updatePills();
+  saveState();
+}
+
+function initFormFromState(){
+  // set values back into inputs
+  const set = (id, v)=> setValue(byId(id), v ?? "");
+  set("programType", state.programType);
+  set("intakeDate", state.demographics.intakeDate);
+  set("pName", state.demographics.name);
+  set("pSID", state.demographics.sid);
+  set("pDOB", state.demographics.dob);
+  set("pContact", state.demographics.contact);
+  set("pAddress", state.demographics.address);
+  set("pCounty", state.demographics.county);
+  set("pEmployment", state.demographics.employment);
+  set("pFamilySize", state.demographics.familySize);
+  set("pBarriers", state.demographics.barriers);
+  set("pInterest", state.demographics.interest);
+  set("pNotes", state.demographics.notes);
+  set("pCN", state.demographics.cn);
+  set("reviewDate", state.demographics.reviewDate);
+  set("caseNoteRef", state.demographics.caseNoteRef);
+  set("docsCollected", state.demographics.docsCollected);
+  set("summaryText", state.summaryText);
+}
+
+function setValue(el, v){
+  if(!el) return;
+  el.value = v;
+}
+
+function getPath(obj, path){
+  return path.split(".").reduce((a,k)=>a ? a[k] : undefined, obj);
+}
+function setPath(obj, path, value){
+  const parts = path.split(".");
+  let cur = obj;
+  parts.slice(0,-1).forEach(k=>{
+    if(!(k in cur)) cur[k] = {};
+    cur = cur[k];
+  });
+  cur[parts.at(-1)] = value;
+}
+
+function renderAll(){
+  renderTabs();
+  renderChecklist();
+  renderManageTable();
+  renderSummary();
+  updateTitle();
+  updateKpis();
+}
+
+function renderTabs(){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.tab === state.ui.activeTab));
+  byId("viewChecklist").classList.toggle("hide", state.ui.activeTab !== "checklist");
+  byId("viewManage").classList.toggle("hide", state.ui.activeTab !== "manage");
+  byId("viewSummary").classList.toggle("hide", state.ui.activeTab !== "summary");
+  if(state.ui.activeTab === "manage") renderManageTable();
+  if(state.ui.activeTab === "summary") renderSummary();
+}
+
+function updateTitle(){
+  byId("checkTitle").textContent = (state.programType === "adult") ? "Adult Eligibility Criteria" : "Youth Eligibility Criteria";
+  byId("pillProgramVal").textContent = (state.programType === "adult") ? "Adult" : "Youth";
+}
+
+function updatePills(){
+  updateTitle();
+
+  const age = computeAge(state.demographics.dob);
+  byId("pillAgeVal").textContent = (age == null) ? "—" : age.toString();
+
+  const dt = state.updatedAt ? new Date(state.updatedAt) : null;
+  byId("pillUpdatedVal").textContent = dt ? dt.toLocaleString() : "—";
+}
+
+function computeAge(dobStr){
+  if(!dobStr) return null;
+  const d = new Date(dobStr + "T00:00:00");
+  if(isNaN(d.getTime())) return null;
+  const now = new Date();
+  let age = now.getFullYear() - d.getFullYear();
+  const m = now.getMonth() - d.getMonth();
+  if(m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
+  return age;
+}
+
+function getAnswers(){
+  return state.answersByProgram[state.programType] || (state.answersByProgram[state.programType] = {});
+}
+
+function ensureAnswer(id){
+  const answers = getAnswers();
+  if(!answers[id]) answers[id] = { value:"na", note:"", sub:{} };
+  if(!answers[id].sub) answers[id].sub = {};
+  return answers[id];
+}
+
+function renderChecklist(){
+  const list = byId("criteriaList");
+  list.innerHTML = "";
+  const criteria = state.criteriaByProgram[state.programType] || [];
+  const answers = getAnswers();
+
+  criteria.forEach(item=>{
+    if(item.type === "divider"){
+      const div = document.createElement("div");
+      div.className = "divider";
+      div.textContent = item.title || "Section";
+      list.appendChild(div);
+      return;
+    }
+
+    const ans = ensureAnswer(item.id);
+    const status = ans.value;
+    const card = document.createElement("div");
+    card.className = "item " + (status === "yes" ? "good" : status === "no" ? "bad" : "warn");
+
+    const top = document.createElement("div");
+    top.className = "top";
+
+    const name = document.createElement("div");
+    name.className = "name";
+
+    const t = document.createElement("div");
+    t.className = "t";
+    t.textContent = item.title || "Untitled";
+
+    const badge = document.createElement("span");
+    badge.className = "print-badge";
+    badge.textContent = status === "yes" ? "YES" : status === "no" ? "NO" : "NOT REVIEWED";
+    t.appendChild(badge);
+
+    const m = document.createElement("div");
+    m.className = "m";
+    m.textContent = item.help || "";
+
+    name.appendChild(t);
+    if(item.help) name.appendChild(m);
+
+    const controls = document.createElement("div");
+    controls.className = "controls";
+
+    const seg = document.createElement("div");
+    seg.className = "seg";
+
+    const btnYes = segBtn("Yes", "yes", ans.value, ()=> setAnswer(item.id, "yes"));
+    btnYes.classList.add("yes");
+    const btnNo  = segBtn("No", "no", ans.value, ()=> setAnswer(item.id, "no"));
+    btnNo.classList.add("no");
+    const btnNA  = segBtn("Not reviewed", "na", ans.value, ()=> setAnswer(item.id, "na"));
+    btnNA.classList.add("na");
+
+    seg.appendChild(btnYes);
+    seg.appendChild(btnNo);
+    seg.appendChild(btnNA);
+
+    controls.appendChild(seg);
+
+    top.appendChild(name);
+    top.appendChild(controls);
+    card.appendChild(top);
+
+    // Note (only for No)
+    const noteWrap = document.createElement("div");
+    noteWrap.className = "note " + ((ans.value === "no") ? "show" : "");
+    if(state.ui.collapseNotes) noteWrap.classList.remove("show");
+    if(state.ui.showOnlyNoNotes){
+      // show only NO notes, hide others
+      if(ans.value === "no") noteWrap.classList.add("show");
+      else noteWrap.classList.remove("show");
+    }
+
+    const noteLabel = document.createElement("label");
+    noteLabel.innerHTML = 'Reason / Note (required when "No") <small>(e.g., missing doc, not applicable, follow-up needed)</small>';
+    const ta = document.createElement("textarea");
+    ta.placeholder = "Add reason for NO...";
+    ta.value = ans.note || "";
+    ta.addEventListener("input", ()=>{
+      ensureAnswer(item.id).note = ta.value;
+      saveState();
+      updateKpis();
+      if(state.ui.activeTab === "summary") renderSummary();
+    });
+    noteLabel.appendChild(ta);
+    noteWrap.appendChild(noteLabel);
+    card.appendChild(noteWrap);
+
+    // Sub-checks area (optional)
+    const sub = renderSubChecks(item);
+    if(sub) card.appendChild(sub);
+
+    list.appendChild(card);
+  });
+
+  updateKpis();
+  if(state.ui.activeTab === "summary") renderSummary();
+}
+
+function segBtn(label, value, current, onClick){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = label;
+  b.classList.toggle("active", current === value);
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+function setAnswer(id, value){
+  const a = ensureAnswer(id);
+  a.value = value;
+  if(value !== "no") {
+    // keep note but hide
+  }
+  saveState();
+  renderChecklist();
+  updateKpis();
+  if(state.ui.activeTab === "summary") renderSummary();
+}
+
+function renderSubChecks(item){
+  // item.subChecks is array of {id,title,help}
+  const subChecks = item.subChecks || [];
+  if(subChecks.length === 0) return null;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "subchecks";
+
+  const head = document.createElement("div");
+  head.className = "subhead";
+  head.innerHTML = `<div class="left">Sub-checks</div>`;
+
+  wrapper.appendChild(head);
+
+  subChecks.forEach(sc=>{
+    const a = ensureAnswer(item.id);
+    if(!a.sub[sc.id]) a.sub[sc.id] = { value:"na", note:"" };
+    const sa = a.sub[sc.id];
+
+    const subItem = document.createElement("div");
+    subItem.className = "subitem " + (sa.value === "yes" ? "good" : sa.value === "no" ? "bad" : "warn");
+
+    const top = document.createElement("div");
+    top.className = "top";
+
+    const name = document.createElement("div");
+    name.className = "name";
+
+    const t = document.createElement("div");
+    t.className = "t";
+    t.textContent = sc.title || "Sub-check";
+    const badge = document.createElement("span");
+    badge.className = "print-badge";
+    badge.textContent = sa.value === "yes" ? "YES" : sa.value === "no" ? "NO" : "NOT REVIEWED";
+    t.appendChild(badge);
+
+    const m = document.createElement("div");
+    m.className = "m";
+    m.textContent = sc.help || "";
+
+    name.appendChild(t);
+    if(sc.help) name.appendChild(m);
+
+    const controls = document.createElement("div");
+    controls.className = "controls";
+
+    const seg = document.createElement("div");
+    seg.className = "seg";
+
+    const btnYes = segBtn("Yes", "yes", sa.value, ()=>{
+      sa.value = "yes"; saveState(); renderChecklist();
+    });
+    btnYes.classList.add("yes");
+    const btnNo = segBtn("No", "no", sa.value, ()=>{
+      sa.value = "no"; saveState(); renderChecklist();
+    });
+    btnNo.classList.add("no");
+    const btnNA = segBtn("Not reviewed", "na", sa.value, ()=>{
+      sa.value = "na"; saveState(); renderChecklist();
+    });
+    btnNA.classList.add("na");
+
+    seg.appendChild(btnYes); seg.appendChild(btnNo); seg.appendChild(btnNA);
+    controls.appendChild(seg);
+
+    top.appendChild(name);
+    top.appendChild(controls);
+    subItem.appendChild(top);
+
+    const noteWrap = document.createElement("div");
+    noteWrap.className = "note " + ((sa.value === "no") ? "show" : "");
+    if(state.ui.collapseNotes) noteWrap.classList.remove("show");
+    if(state.ui.showOnlyNoNotes){
+      if(sa.value === "no") noteWrap.classList.add("show");
+      else noteWrap.classList.remove("show");
+    }
+    const noteLabel = document.createElement("label");
+    noteLabel.innerHTML = 'Reason / Note (required when "No") <small>(sub-check)</small>';
+    const ta = document.createElement("textarea");
+    ta.placeholder = "Add reason for NO...";
+    ta.value = sa.note || "";
+    ta.addEventListener("input", ()=>{
+      sa.note = ta.value;
+      saveState();
+      updateKpis();
+      if(state.ui.activeTab === "summary") renderSummary();
+    });
+    noteLabel.appendChild(ta);
+    noteWrap.appendChild(noteLabel);
+    subItem.appendChild(noteWrap);
+
+    wrapper.appendChild(subItem);
+  });
+
+  return wrapper;
+}
+
+function updateKpis(){
+  const criteria = (state.criteriaByProgram[state.programType] || []).filter(x=>x.type !== "divider");
+  const answers = getAnswers();
+
+  let yes=0,no=0,na=0,total=0;
+  criteria.forEach(it=>{
+    const a = answers[it.id] || {value:"na"};
+    total++;
+    if(a.value === "yes") yes++;
+    else if(a.value === "no") no++;
+    else na++;
+    // include subchecks
+    const subs = it.subChecks || [];
+    subs.forEach(sc=>{
+      total++;
+      const sa = (a.sub && a.sub[sc.id]) ? a.sub[sc.id].value : "na";
+      if(sa === "yes") yes++;
+      else if(sa === "no") no++;
+      else na++;
+    });
+  });
+
+  const done = yes + no; // "reviewed" = yes/no
+  const pct = total ? Math.round((done/total)*100) : 0;
+
+  byId("kpiYes").textContent = yes;
+  byId("kpiNo").textContent = no;
+  byId("kpiNA").textContent = na;
+  byId("kpiComplete").textContent = pct + "%";
+
+  // status heuristic
+  const status = no > 0 ? "One or more criteria marked NO (review needed / potentially not eligible)" :
+                 na > 0 ? "Pending: some criteria not reviewed" :
+                 "All reviewed: no NO items";
+  byId("summaryStatus").textContent = status;
+}
+
+function renderManageTable(){
+  if(state.ui.activeTab !== "manage") return;
+
+  const wrap = byId("manageTableWrap");
+  const criteria = state.criteriaByProgram[state.programType] || [];
+
+  const table = document.createElement("table");
+  table.className = "table";
+
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th style="width:40px;">#</th>
+        <th>Type</th>
+        <th>Title</th>
+        <th>Help / Description</th>
+        <th style="width:210px;">Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  `;
+
+  const tb = table.querySelector("tbody");
+
+  criteria.forEach((it, idx)=>{
+    const tr = document.createElement("tr");
+
+    const type = it.type === "divider" ? "Divider" : "Criterion";
+    const title = escapeHtml(it.title || "");
+    const help = escapeHtml(it.help || "");
+
+    tr.innerHTML = `
+      <td>${idx+1}</td>
+      <td>${type}</td>
+      <td>${title}</td>
+      <td>${help}</td>
+      <td>
+        <div class="row-actions">
+          <button class="iconbtn btn secondary" data-act="up">Up</button>
+          <button class="iconbtn btn secondary" data-act="down">Down</button>
+          <button class="iconbtn btn" data-act="edit">Edit</button>
+          ${it.type !== "divider" ? `<button class="iconbtn btn" data-act="sub">Sub-checks</button>` : ``}
+          <button class="iconbtn btn danger" data-act="del">Delete</button>
+        </div>
+      </td>
+    `;
+
+    tr.querySelectorAll("button").forEach(b=>{
+      b.addEventListener("click", ()=>{
+        const act = b.dataset.act;
+        if(act === "up" && idx>0){
+          criteria.splice(idx-1,0, criteria.splice(idx,1)[0]);
+        } else if(act === "down" && idx<criteria.length-1){
+          criteria.splice(idx+1,0, criteria.splice(idx,1)[0]);
+        } else if(act === "edit"){
+          openEditItem(it, ()=>{
+            renderManageTable();
+            renderChecklist();
+            saveState();
+          });
+          return;
+        } else if(act === "sub"){
+          openSubChecks(it, ()=>{
+            renderManageTable();
+            renderChecklist();
+            saveState();
+          });
+          return;
+        } else if(act === "del"){
+          openConfirm("Delete item", "Delete this item from criteria? This cannot be undone (unless you reset criteria or import an older JSON).", ()=>{
+            criteria.splice(idx,1);
+            renderManageTable();
+            renderChecklist();
+            saveState();
+            toast("Deleted");
+          });
+          return;
+        }
+        renderManageTable();
+        renderChecklist();
+        saveState();
+      });
+    });
+
+    tb.appendChild(tr);
+  });
+
+  wrap.innerHTML = "";
+  wrap.appendChild(table);
+}
+
+function renderSummary(){
+  if(state.ui.activeTab !== "summary") return;
+
+  byId("summaryText").value = state.summaryText || "";
+  const criteria = state.criteriaByProgram[state.programType] || [];
+  const answers = getAnswers();
+
+  const yes=[], no=[], na=[];
+  criteria.forEach(it=>{
+    if(it.type === "divider") return;
+    const a = answers[it.id] || {value:"na", note:"", sub:{}};
+    const label = it.title || "Untitled";
+    if(a.value === "yes") yes.push({label, note:""});
+    else if(a.value === "no") no.push({label, note:a.note || ""});
+    else na.push({label, note:""});
+
+    // subchecks
+    (it.subChecks || []).forEach(sc=>{
+      const sa = (a.sub && a.sub[sc.id]) ? a.sub[sc.id] : {value:"na", note:""};
+      const subLabel = `${label} → ${sc.title || "Sub-check"}`;
+      if(sa.value === "yes") yes.push({label:subLabel, note:""});
+      else if(sa.value === "no") no.push({label:subLabel, note:sa.note || ""});
+      else na.push({label:subLabel, note:""});
+    });
+  });
+
+  const el = byId("summaryBreakdown");
+  el.innerHTML = "";
+  el.appendChild(summaryBlock("NO items (follow-up needed)", no, "bad"));
+  el.appendChild(summaryBlock("Not reviewed", na, "warn"));
+  el.appendChild(summaryBlock("YES items", yes, "good"));
+}
+
+function summaryBlock(title, items, tone){
+  const box = document.createElement("div");
+  box.className = "item " + (tone === "bad" ? "bad" : tone === "warn" ? "warn" : "good");
+  box.style.marginBottom = "10px";
+  const h = document.createElement("div");
+  h.className = "name";
+  const t = document.createElement("div");
+  t.className = "t";
+  t.textContent = `${title} (${items.length})`;
+  h.appendChild(t);
+  box.appendChild(h);
+
+  if(items.length === 0){
+    const p = document.createElement("div");
+    p.className = "m";
+    p.textContent = "None.";
+    box.appendChild(p);
+    return box;
+  }
+
+  const ul = document.createElement("div");
+  ul.className = "tiny";
+  ul.style.marginTop = "8px";
+  ul.style.display = "flex";
+  ul.style.flexDirection = "column";
+  ul.style.gap = "6px";
+
+  items.forEach(it=>{
+    const line = document.createElement("div");
+    line.innerHTML = `<strong>${escapeHtml(it.label)}</strong>` + (it.note ? ` — <span class="muted">${escapeHtml(it.note)}</span>` : "");
+    ul.appendChild(line);
+  });
+
+  box.appendChild(ul);
+  return box;
+}
+
+/** Modals **/
+function openModal(title, bodyNode, footNode){
+  byId("modalTitle").textContent = title;
+  const body = byId("modalBody");
+  const foot = byId("modalFoot");
+  body.innerHTML = "";
+  foot.innerHTML = "";
+  body.appendChild(bodyNode);
+  foot.appendChild(footNode);
+  byId("modalBack").classList.add("show");
+}
+
+function closeModal(){
+  byId("modalBack").classList.remove("show");
+}
+
+byId("modalClose").addEventListener("click", closeModal);
+byId("modalBack").addEventListener("click", (e)=>{
+  if(e.target === byId("modalBack")) closeModal();
+});
+
+function openConfirm(title, msg, onYes){
+  const body = document.createElement("div");
+  body.innerHTML = `<div class="tiny muted">${escapeHtml(msg)}</div>`;
+  const foot = document.createElement("div");
+  foot.style.display = "flex";
+  foot.style.gap = "8px";
+  foot.style.flexWrap = "wrap";
+  foot.style.justifyContent = "flex-end";
+
+  const cancel = document.createElement("button");
+  cancel.className = "btn secondary";
+  cancel.textContent = "Cancel";
+  cancel.addEventListener("click", closeModal);
+
+  const yes = document.createElement("button");
+  yes.className = "btn danger";
+  yes.textContent = "Confirm";
+  yes.addEventListener("click", ()=>{
+    closeModal();
+    onYes();
+  });
+
+  foot.appendChild(cancel);
+  foot.appendChild(yes);
+  openModal(title, body, foot);
+}
+
+function openInfo(title, msg){
+  const body = document.createElement("div");
+  body.innerHTML = `<div class="tiny muted">${escapeHtml(msg)}</div>`;
+  const foot = document.createElement("div");
+  foot.style.display = "flex";
+  foot.style.justifyContent = "flex-end";
+  const ok = document.createElement("button");
+  ok.className = "btn";
+  ok.textContent = "OK";
+  ok.addEventListener("click", closeModal);
+  foot.appendChild(ok);
+  openModal(title, body, foot);
+}
+
+function openImport(){
+  const body = document.createElement("div");
+  body.innerHTML = `
+    <div class="tiny muted">Paste a previously exported JSON file content below, or upload a JSON file.</div>
+    <div style="height:10px"></div>
+  `;
+  const ta = document.createElement("textarea");
+  ta.placeholder = "Paste JSON here…";
+  ta.style.minHeight = "180px";
+  body.appendChild(ta);
+
+  const file = document.createElement("input");
+  file.type = "file";
+  file.accept = "application/json";
+  file.style.marginTop = "10px";
+  file.addEventListener("change", async ()=>{
+    const f = file.files && file.files[0];
+    if(!f) return;
+    const text = await f.text();
+    ta.value = text;
+  });
+  body.appendChild(file);
+
+  const foot = document.createElement("div");
+  foot.style.display = "flex";
+  foot.style.gap = "8px";
+  foot.style.flexWrap = "wrap";
+  foot.style.justifyContent = "flex-end";
+
+  const cancel = document.createElement("button");
+  cancel.className = "btn secondary";
+  cancel.textContent = "Cancel";
+  cancel.addEventListener("click", closeModal);
+
+  const imp = document.createElement("button");
+  imp.className = "btn good";
+  imp.textContent = "Import";
+  imp.addEventListener("click", ()=>{
+    const raw = ta.value.trim();
+    if(!raw){ toast("Nothing to import"); return; }
+    try{
+      const obj = JSON.parse(raw);
+      // Basic validation
+      if(!obj || typeof obj !== "object") throw new Error("Invalid JSON");
+      // Merge
+      Object.assign(state, obj);
+      // ensure required keys
+      if(!state.criteriaByProgram) state.criteriaByProgram = structuredClone(DEFAULT_CRITERIA);
+      if(!state.answersByProgram) state.answersByProgram = {adult:{}, youth:{}};
+      if(!state.demographics) state.demographics = freshState().demographics;
+      if(!state.ui) state.ui = freshState().ui;
+      if(state.programType !== "adult" && state.programType !== "youth") state.programType = "adult";
+      closeModal();
+      initFormFromState();
+      renderAll();
+      saveState();
+      toast("Imported");
+    }catch(e){
+      console.error(e);
+      openInfo("Import Error", "Could not import JSON. Please confirm the JSON is from an Export and was not truncated.");
+    }
+  });
+
+  foot.appendChild(cancel);
+  foot.appendChild(imp);
+
+  openModal("Import JSON", body, foot);
+}
+
+function openEditItem(item, onSave){
+  const body = document.createElement("div");
+
+  const title = document.createElement("label");
+  title.textContent = "Title";
+  const ti = document.createElement("input");
+  ti.type = "text";
+  ti.value = item.title || "";
+  title.appendChild(ti);
+
+  const help = document.createElement("label");
+  help.style.marginTop = "10px";
+  help.textContent = "Help / Description";
+  const hi = document.createElement("textarea");
+  hi.value = item.help || "";
+  help.appendChild(hi);
+
+  body.appendChild(title);
+  body.appendChild(help);
+
+  const foot = document.createElement("div");
+  foot.style.display="flex";
+  foot.style.gap="8px";
+  foot.style.flexWrap="wrap";
+  foot.style.justifyContent="flex-end";
+
+  const cancel = document.createElement("button");
+  cancel.className="btn secondary";
+  cancel.textContent="Cancel";
+  cancel.addEventListener("click", closeModal);
+
+  const save = document.createElement("button");
+  save.className="btn good";
+  save.textContent="Save";
+  save.addEventListener("click", ()=>{
+    item.title = ti.value.trim() || item.title;
+    if(item.type !== "divider") item.help = hi.value.trim();
+    closeModal();
+    onSave();
+    toast("Saved");
+  });
+
+  foot.appendChild(cancel);
+  foot.appendChild(save);
+  openModal("Edit Item", body, foot);
+}
+
+function openSubChecks(item, onSave){
+  if(item.type === "divider") return;
+
+  if(!item.subChecks) item.subChecks = [];
+
+  const body = document.createElement("div");
+  body.innerHTML = `<div class="tiny muted">Add more detailed checks under: <strong>${escapeHtml(item.title||"Criterion")}</strong></div><div style="height:10px"></div>`;
+
+  const formRow = document.createElement("div");
+  formRow.className = "row";
+
+  const l1 = document.createElement("label");
+  l1.textContent = "Sub-check title";
+  const in1 = document.createElement("input");
+  in1.type = "text";
+  in1.className = "smallinput";
+  in1.placeholder = "e.g., Proof of residency collected";
+  l1.appendChild(in1);
+
+  const l2 = document.createElement("label");
+  l2.textContent = "Help text (optional)";
+  const in2 = document.createElement("input");
+  in2.type = "text";
+  in2.className = "smallinput";
+  in2.placeholder = "Doc type, verification guidance, etc.";
+  l2.appendChild(in2);
+
+  formRow.appendChild(l1);
+  formRow.appendChild(l2);
+  body.appendChild(formRow);
+
+  const addBtn = document.createElement("button");
+  addBtn.className = "btn good";
+  addBtn.textContent = "Add sub-check";
+  addBtn.style.marginTop = "8px";
+  addBtn.addEventListener("click", ()=>{
+    const t = in1.value.trim();
+    const h = in2.value.trim();
+    if(!t){ toast("Enter a sub-check title"); return; }
+    item.subChecks.push({ id: uid(), title:t, help:h });
+    in1.value=""; in2.value="";
+    renderList();
+    saveState();
+  });
+  body.appendChild(addBtn);
+
+  const listWrap = document.createElement("div");
+  listWrap.style.marginTop = "12px";
+  body.appendChild(listWrap);
+
+  function renderList(){
+    listWrap.innerHTML = "";
+    if(item.subChecks.length === 0){
+      const p = document.createElement("div");
+      p.className = "tiny muted";
+      p.textContent = "No sub-checks yet.";
+      listWrap.appendChild(p);
+      return;
+    }
+    const table = document.createElement("table");
+    table.className = "table";
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th style="width:40px;">#</th>
+          <th>Title</th>
+          <th>Help</th>
+          <th style="width:210px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+    const tb = table.querySelector("tbody");
+
+    item.subChecks.forEach((sc, idx)=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td>${escapeHtml(sc.title||"")}</td>
+        <td>${escapeHtml(sc.help||"")}</td>
+        <td>
+          <div class="row-actions">
+            <button class="iconbtn btn secondary" data-act="up">Up</button>
+            <button class="iconbtn btn secondary" data-act="down">Down</button>
+            <button class="iconbtn btn" data-act="edit">Edit</button>
+            <button class="iconbtn btn danger" data-act="del">Delete</button>
+          </div>
+        </td>
+      `;
+      tr.querySelectorAll("button").forEach(b=>{
+        b.addEventListener("click", ()=>{
+          const act = b.dataset.act;
+          if(act==="up" && idx>0){
+            item.subChecks.splice(idx-1,0, item.subChecks.splice(idx,1)[0]);
+          } else if(act==="down" && idx<item.subChecks.length-1){
+            item.subChecks.splice(idx+1,0, item.subChecks.splice(idx,1)[0]);
+          } else if(act==="edit"){
+            openEditSub(sc, renderList);
+            return;
+          } else if(act==="del"){
+            openConfirm("Delete sub-check", "Delete this sub-check?", ()=>{
+              item.subChecks.splice(idx,1);
+              renderList();
+              saveState();
+              toast("Deleted");
+            });
+            return;
+          }
+          renderList();
+          saveState();
+        });
+      });
+
+      tb.appendChild(tr);
+    });
+
+    listWrap.appendChild(table);
+  }
+
+  function openEditSub(sc, after){
+    const b = document.createElement("div");
+
+    const tL = document.createElement("label");
+    tL.textContent = "Title";
+    const tI = document.createElement("input");
+    tI.type="text";
+    tI.value=sc.title||"";
+    tL.appendChild(tI);
+
+    const hL = document.createElement("label");
+    hL.style.marginTop="10px";
+    hL.textContent="Help";
+    const hI = document.createElement("textarea");
+    hI.value=sc.help||"";
+    hL.appendChild(hI);
+
+    b.appendChild(tL); b.appendChild(hL);
+
+    const f = document.createElement("div");
+    f.style.display="flex";
+    f.style.gap="8px";
+    f.style.flexWrap="wrap";
+    f.style.justifyContent="flex-end";
+
+    const cancel = document.createElement("button");
+    cancel.className="btn secondary";
+    cancel.textContent="Cancel";
+    cancel.addEventListener("click", closeModal);
+
+    const save = document.createElement("button");
+    save.className="btn good";
+    save.textContent="Save";
+    save.addEventListener("click", ()=>{
+      sc.title = tI.value.trim() || sc.title;
+      sc.help = hI.value.trim();
+      closeModal();
+      after();
+      toast("Saved");
+    });
+
+    f.appendChild(cancel); f.appendChild(save);
+    openModal("Edit Sub-check", b, f);
+  }
+
+  renderList();
+
+  const foot = document.createElement("div");
+  foot.style.display="flex";
+  foot.style.gap="8px";
+  foot.style.flexWrap="wrap";
+  foot.style.justifyContent="flex-end";
+
+  const close = document.createElement("button");
+  close.className="btn";
+  close.textContent="Done";
+  close.addEventListener("click", ()=>{
+    closeModal();
+    onSave();
+  });
+
+  foot.appendChild(close);
+
+  openModal("Manage Sub-checks", body, foot);
+}
+
+function escapeHtml(s){
+  return String(s)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+// Close modal via Esc
+document.addEventListener("keydown", (e)=>{
+  if(e.key === "Escape") closeModal();
+});
+
+// Keep summaryText in sync
+byId("summaryText").addEventListener("input", ()=>{
+  state.summaryText = byId("summaryText").value;
+  saveState();
+});
+
+init();
+</script>
+</body>
+</html>
